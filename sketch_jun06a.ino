@@ -18,41 +18,43 @@ void setup() {
 }
 
 void loop() {
-  char command = (char)BTSerial.read();
-  if (command == 'f')
-  {
-    Serial.println('f');
-    digitalWrite(MotorA1, HIGH);
-    digitalWrite(MotorB1, HIGH);
-    digitalWrite(MotorA2, LOW);
-    digitalWrite(MotorB2, LOW);
-  }
-  else  if (command == 'b')
-  {
-    digitalWrite(MotorA2, HIGH);
-    digitalWrite(MotorB2, HIGH);
-    digitalWrite(MotorA1, LOW);
-    digitalWrite(MotorB1, LOW);
-  }
-  else  if (command == 'l')
-  {
-    digitalWrite(MotorA1, HIGH);
-    digitalWrite(MotorB2, HIGH);
-    digitalWrite(MotorA2, LOW);
-    digitalWrite(MotorB1, LOW);
-  }
-  else  if (command == 'r')
-  {
-    digitalWrite(MotorA2, HIGH);
-    digitalWrite(MotorB1, HIGH);
-    digitalWrite(MotorA1, LOW);
-    digitalWrite(MotorB2, LOW);
-  }
-  else if (command == 's')
-  {
-    digitalWrite(MotorA1, HIGH);
-    digitalWrite(MotorB1, HIGH);
-    digitalWrite(MotorA2, HIGH);
-    digitalWrite(MotorB2, HIGH);
+  if (BTSerial.available()) {
+    char command = (char)BTSerial.read();
+    if (command == 'f')
+    {
+      Serial.println('f');
+      digitalWrite(MotorA1, HIGH);
+      digitalWrite(MotorB1, HIGH);
+      digitalWrite(MotorA2, LOW);
+      digitalWrite(MotorB2, LOW);
+    }
+    else  if (command == 'b')
+    {
+      digitalWrite(MotorA2, HIGH);
+      digitalWrite(MotorB2, HIGH);
+      digitalWrite(MotorA1, LOW);
+      digitalWrite(MotorB1, LOW);
+    }
+    else  if (command == 'l')
+    {
+      digitalWrite(MotorA1, HIGH);
+      digitalWrite(MotorB2, HIGH);
+      digitalWrite(MotorA2, LOW);
+      digitalWrite(MotorB1, LOW);
+    }
+    else  if (command == 'r')
+    {
+      digitalWrite(MotorA2, HIGH);
+      digitalWrite(MotorB1, HIGH);
+      digitalWrite(MotorA1, LOW);
+      digitalWrite(MotorB2, LOW);
+    }
+    else if (command == 's')
+    {
+      digitalWrite(MotorA1, LOW);
+      digitalWrite(MotorB1, LOW);
+      digitalWrite(MotorA2, LOW);
+      digitalWrite(MotorB2, LOW);
+    }
   }
 }
